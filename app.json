@@ -1,0 +1,124 @@
+{
+  "name": "NUTTERX-MD",
+  "description": "WhatsApp bot powered by Baileys. Authentication and bot settings are stored in Heroku PostgreSQL.",
+  "logo": "https://res.cloudinary.com/cnw6hl8r/image/upload/f_auto,q_auto/menu",
+  "keywords": [
+    "whatsapp",
+    "bot",
+    "baileys",
+    "nodejs",
+    "postgresql",
+    "antilink",
+    "antimention",
+    "antinudes",
+    "nsfw",
+    "antidelete",
+    "antiedit",
+    "autoviewstatus",
+    "autolikestatus",
+    "autoread",
+    "autobio",
+    "presence"
+  ],
+  "buildpacks": [
+    {
+      "url": "heroku/nodejs"
+    }
+  ],
+  "addons": [
+    {
+      "plan": "heroku-postgresql:essential-0"
+    }
+  ],
+  "env": {
+    "SESSION_ID": {
+      "description": "WhatsApp session ID. Required: the bot cannot connect without it.",
+      "required": true
+    },
+    "OWNER_NUMBER": {
+      "description": "Bot owner's WhatsApp number with country code (e.g. 2547XXXXXXXX). Separate multiple numbers with commas.",
+      "required": true
+    },
+    "MODE": {
+      "description": "Bot access mode: public or private.",
+      "value": "public",
+      "required": false
+    },
+    "PREFIX": {
+      "description": "Command prefix (e.g. ., !, #, /).",
+      "value": ".",
+      "required": false
+    },
+    "ANTILINK": {
+      "description": "Enable or disable AntiLink: true or false.",
+      "value": "true",
+      "required": false
+    },
+    "ANTIMENTION": {
+      "description": "Enable or disable AntiMention, which deletes group status mentions: true or false.",
+      "value": "true",
+      "required": false
+    },
+    "ANTIDELETE": {
+      "description": "Enable or disable AntiDelete: true or false.",
+      "value": "true",
+      "required": false
+    },
+    "ANTIEDIT": {
+      "description": "Enable or disable AntiEdit: true or false.",
+      "value": "false",
+      "required": false
+    },
+    "ANTINUDES": {
+      "description": "Enable or disable AntiNudes: true or false.",
+      "value": "true",
+      "required": false
+    },
+    "AUTOVIEWSTATUS": {
+      "description": "Enable or disable automatic WhatsApp status viewing: true or false.",
+      "value": "true",
+      "required": false
+    },
+    "AUTOLIKESTATUS": {
+      "description": "Enable or disable automatic WhatsApp status liking: true or false.",
+      "value": "true",
+      "required": false
+    },
+    "AUTOLIKESTATUSEMOJIS": {
+      "description": "Emojis used to like statuses, separated by commas (e.g. ❤️,🔥,😂). One is picked at random per status.",
+      "value": "❤️,🔥,😂,👍,😍",
+      "required": false
+    },
+    "ANTICALL": {
+      "description": "Enable or disable automatic rejection of incoming WhatsApp calls.",
+      "value": "true",
+      "required": false
+    },
+    "AUTOREAD": {
+      "description": "Enable or disable automatic reading of incoming private and group messages: true or false.",
+      "value": "false",
+      "required": false
+    },
+    "AUTOBIO": {
+      "description": "Enable or disable AutoBio, which keeps updating the WhatsApp bio with a new quote every 30 minutes: true or false. Can also be changed with the .autobio command.",
+      "value": "true",
+      "required": false
+    },
+    "PRESENCE_DM": {
+      "description": "Fake presence in private chats: typing, recording or online (online = no fake presence).",
+      "value": "online",
+      "required": false
+    },
+    "PRESENCE_GROUP": {
+      "description": "Fake presence in group chats: typing, recording or online (online = no fake presence).",
+      "value": "online",
+      "required": false
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  }
+}
